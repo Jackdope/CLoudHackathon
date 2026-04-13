@@ -1,0 +1,84 @@
+:host {
+  display: block;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header & Responsiveness */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Wraps on mobile */
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Info Banner Styling (Matches your image) */
+.info-banner {
+  background-color: #f0f7ff;
+  border: 1px solid #cce3ff;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #1e293b;
+  font-size: 0.9rem;
+}
+
+/* Table styling for List View */
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.file-table th, .file-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Grid View Responsiveness */
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.file-card {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Button Styling */
+.btn-primary {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover { background-color: #1d4ed8; }
+
+/* Mobile View Adjustments */
+@media (max-width: 600px) {
+  .header { flex-direction: column; align-items: flex-start; }
+  .file-table { display: block; overflow-x: auto; } /* Horizontal scroll for small tables */
+}

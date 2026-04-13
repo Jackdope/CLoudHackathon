@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Moderation Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Serverless Image Moderation</h1>
+      <p class="lead">
+        Upload an image. It is stored in S3, analyzed by Amazon Rekognition, and you see
+        <strong>Approved</strong> or <strong>Rejected</strong>.
+      </p>
+
+      <label class="file-label">
+        <input type="file" id="file" accept="image/*" />
+        <span>Choose image</span>
+      </label>
+      <p id="file-name" class="muted"></p>
+
+      <button type="button" id="upload" disabled>Upload &amp; moderate</button>
+
+      <section id="result" class="result hidden" aria-live="polite"></section>
+      <pre id="raw" class="raw hidden"></pre>
+    </main>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

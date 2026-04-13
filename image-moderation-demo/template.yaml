@@ -1,0 +1,78 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless image moderation — S3, Lambda, Rekognition, DynamoDB, API Gateway
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        BUCKET_NAME: !Ref ModerationBucket
+        TABLE_NAME: !Ref ModerationResultsTable
+        MIN_CONFIDENCE: "50"
+        STRICT_MODE: "true"
+
+Resources:
+  ModerationBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  ModerationResultsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: imageId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: imageId
+          KeyType: HASH
+
+  ModerationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: handler.lambda_handler
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref ModerationBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - rekognition:DetectModerationLabels
+              Resource: "*"
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ModerationResultsTable
+      Events:
+        ModerateApi:
+          Type: Api
+          Properties:
+            Path: /moderate
+            Method: post
+            RestApiId: !Ref ModerationApi
+
+  ModerationApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors:
+        AllowMethods: "'POST,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+        AllowOrigin: "'*'"
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${ModerationApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  BucketName:
+    Value: !Ref ModerationBucket
+  TableName:
+    Value: !Ref ModerationResultsTable

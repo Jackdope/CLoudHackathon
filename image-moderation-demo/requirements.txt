@@ -1,0 +1,2 @@
+# AWS Lambda Python 3.12 includes boto3; list only if you bundle extra deps.
+# boto3>=1.34.0

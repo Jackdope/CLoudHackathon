@@ -1,0 +1,55 @@
+<div class="app-container">
+  <header class="header">
+    <h1>{{ projectTitle }}</h1>
+    <div class="actions">
+      <button (click)="toggleView()" class="btn-secondary">
+        Switch to {{ isListView ? 'Grid' : 'List' }} View
+      </button>
+      <button (click)="addFile()" class="btn-primary">
+        <span class="icon">+</span> Add File
+      </button>
+    </div>
+  </header>
+
+  <div class="info-banner">
+    <span class="info-icon">ℹ</span>
+    <p>The following file types can be graded by AI: .txt, .pdf, .css, .ts, .html, and more. 
+       Files over 20 MB will be graded by peers instead.</p>
+  </div>
+
+  <main class="content">
+    
+    <table *ngIf="isListView; else gridView" class="file-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Size</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let file of files">
+          <td><strong>{{ file.name }}</strong></td>
+          <td>{{ file.type }}</td>
+          <td>{{ file.size }}</td>
+          <td>{{ file.date | date:'shortDate' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #gridView>
+      <div class="file-grid">
+        <div class="file-card" *ngFor="let file of files">
+          <div class="file-icon">{{ file.type }}</div>
+          <h4>{{ file.name }}</h4>
+          <p>{{ file.size }}</p>
+        </div>
+      </div>
+    </ng-template>
+
+    <div *ngIf="files.length === 0" class="empty-state">
+      <p>No files uploaded yet. Click "Add File" to begin.</p>
+    </div>
+  </main>
+</div>
